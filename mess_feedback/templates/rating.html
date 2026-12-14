@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mess food rating</title>
+  <style>
+    body { margin: 0; background: #f2f5ef; color: #18251b; font: 1rem/1.5 system-ui, sans-serif; }
+    main { box-sizing: border-box; max-width: 34rem; margin: 2rem auto; padding: 1.5rem; background: white; border-radius: .75rem; }
+    h1 { line-height: 1.15; margin-top: 0; }
+    label { display: block; font-weight: 600; }
+    input { width: 100%; box-sizing: border-box; padding: .5rem; font: inherit; border: 1px solid #657569; border-radius: .25rem; }
+    button { padding: .65rem 1rem; border: 0; border-radius: .3rem; color: white; background: #225439; font: inherit; cursor: pointer; }
+    .estimate { padding: .75rem; background: #e5f1e8; border-radius: .3rem; }
+    .errorlist { color: #911b13; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mess food rating</h1>
+    <p>Enter four scores from 1 to 5 to estimate the overall rating from the sample feedback dataset.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button>Estimate rating</button>
+    </form>
+    {% if prediction is not None %}
+      <p class="estimate" role="status">Estimated rating <strong>{{ prediction|floatformat:2 }} / 5</strong></p>
+    {% endif %}
+  </main>
+</body>
+</html>
